@@ -47,6 +47,31 @@ Optional (links to the Orchestration topic): wrap the same training function in 
 
 ## Results
 
+Commands used for each row (run on the pod; the bucket rows need the `--bucket-cap-mb` option in `train_ddp.py`):
+
+```bash
+# Baseline (1 GPU, batch 128)
+torchrun --standalone --nproc_per_node=1 /workspace/task2-multi-gpu/train_ddp.py --backend nccl --data-dir /workspace/data --subset 0 --workers 8 --epochs 3
+
+# DDP (2 GPUs, batch 128)
+torchrun --standalone --nproc_per_node=2 /workspace/task2-multi-gpu/train_ddp.py --backend nccl --data-dir /workspace/data --subset 0 --workers 8 --epochs 3
+
+# DDP, small batch (64 per GPU)
+torchrun --standalone --nproc_per_node=2 /workspace/task2-multi-gpu/train_ddp.py --backend nccl --data-dir /workspace/data --subset 0 --workers 8 --epochs 3 --batch-size 64
+
+# DDP, large batch (256 per GPU)
+torchrun --standalone --nproc_per_node=2 /workspace/task2-multi-gpu/train_ddp.py --backend nccl --data-dir /workspace/data --subset 0 --workers 8 --epochs 3 --batch-size 256
+
+# Baseline, large batch (1 GPU, batch 256)
+torchrun --standalone --nproc_per_node=1 /workspace/task2-multi-gpu/train_ddp.py --backend nccl --data-dir /workspace/data --subset 0 --workers 8 --epochs 3 --batch-size 256
+
+# DDP, small buckets (5 MB)
+torchrun --standalone --nproc_per_node=2 /workspace/task2-multi-gpu/train_ddp.py --backend nccl --data-dir /workspace/data --subset 0 --workers 8 --epochs 3 --bucket-cap-mb 5
+
+# DDP, large buckets (100 MB)
+torchrun --standalone --nproc_per_node=2 /workspace/task2-multi-gpu/train_ddp.py --backend nccl --data-dir /workspace/data --subset 0 --workers 8 --epochs 3 --bucket-cap-mb 100
+```
+
 All runs: full CIFAR-10 (50,000 images), `--workers 8`, epoch 2 numbers (epoch 0 includes warm-up). 2-GPU images/sec = rank 0 + rank 1. Scaling efficiency = 2-GPU images/sec ÷ (2 × 1-GPU images/sec). Memory and utilization read from `nvidia-smi`.
 
 | Run | GPUs | Per-GPU batch | `bucket_cap_mb` | Images/sec | Scaling efficiency | Peak memory per GPU (MiB) | GPU util (%) |

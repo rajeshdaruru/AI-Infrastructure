@@ -1,0 +1,4 @@
+#!/bin/sh
+# Block commits that contain personal info or secrets. See .claude/skills/privacy-check/SKILL.md
+# Bypass once (only if you're sure): git commit --no-verify
+exec python3 "$(git rev-parse --show-toplevel)/.claude/skills/privacy-check/scan.py" --staged

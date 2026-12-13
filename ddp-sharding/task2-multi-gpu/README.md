@@ -34,8 +34,6 @@ The key number is **scaling efficiency** = 2-GPU throughput ÷ (2 × 1-GPU throu
 8. Reload the checkpoint on a single GPU to confirm it works.
 9. **Stop the pod.**
 
-Optional (links to the Orchestration topic): wrap the same training function in Ray Train's `TorchTrainer` with `ScalingConfig(num_workers=2, use_gpu=True)` and compare. Ray sets up the process group for you; everything else stays the same.
-
 **Done when** the 2-GPU run completes, the table is filled, and the checkpoint reloads on a single GPU.
 
 ## Hardware

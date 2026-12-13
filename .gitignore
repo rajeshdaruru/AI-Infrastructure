@@ -5,3 +5,6 @@ sample-data/
 .venv/
 mlruns/
 wandb/
+ckpt_*/
+.claude/settings.local.json
+.claude/privacy-patterns.local

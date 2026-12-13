@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/skills/privacy-check/scan.py\" --hook",
+            "timeout": 30,
+            "statusMessage": "Privacy scan"
+          }
+        ]
+      }
+    ]
+  }
+}

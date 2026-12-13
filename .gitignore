@@ -3,3 +3,8 @@ data/
 sample-data/
 *.pt
 .venv/
+mlruns/
+wandb/
+ckpt_*/
+.claude/settings.local.json
+.claude/privacy-patterns.local

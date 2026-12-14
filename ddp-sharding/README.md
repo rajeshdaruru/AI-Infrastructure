@@ -11,7 +11,7 @@ Budget: about 3 weekends and $15–25 of rented GPU time.
 | 1 | [Work through a PyTorch DDP tutorial](task1-ddp-tutorial/) | Laptop, CPU only (`gloo`) | 4–6 h | $0 | ✅ |
 | 2 | [Run a real multi-GPU training job](task2-multi-gpu/) | RunPod, 2× RTX 4090 | 3–4 h | ~$5–8 | ✅ |
 | 3 | [Study sharding: ZeRO paper + FSDP2](task3-fsdp/) | Reading, then the same pod | 6–8 h | ~$8–15 | ✅ |
-| 4 | [Note connecting sharding to networking](task4-networking/NOTES-networking.md) | Writing | 2–3 h | $0 | ☐ |
+| 4 | [Note connecting sharding to networking](task4-networking/NOTES-networking.md) | Writing | 2–3 h | $0 | ✅ |
 
 Why this order: the tutorial teaches the DDP setup for free on CPU, and the real run makes it concrete. Sharding only makes sense once you've seen DDP run out of memory, and the networking note needs numbers from your own runs.
 
@@ -58,9 +58,9 @@ Why this order: the tutorial teaches the DDP setup for free on CPU, and the real
 - [x] Task 1: DDP script runs on CPU with 2 processes, weight sums match, README questions answered
 - [x] Task 2: 2-GPU run complete, results table filled, checkpoint reloads on one GPU
 - [x] Task 3: memory table derived by hand, measured results roughly match
-- [ ] Task 4: networking note written with your own measured numbers
-- [ ] Results tables filled in and committed
-- [ ] All 8 questions answered out loud once
+- [x] Task 4: networking note written with your own measured numbers
+- [x] Results tables filled in and committed
+- [x] All 8 questions answered out loud once
 
 ## Sources
 

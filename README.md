@@ -10,6 +10,10 @@ A working record of my path into ML platform/infra engineering — GPU and distr
 
 - [ddp-sharding/](ddp-sharding/) — scales training to 2 GPUs with PyTorch DDP, measures scaling efficiency, compares DDP vs FSDP2 (ZeRO-3) memory on Qwen3 models, and connects gradient sync to networking.
 
+## Feast Feature Store
+
+- [feast-feature-store-project/](feast-feature-store-project/) — a small feature store backing a toy fraud model: offline features with point-in-time joins for training, online features (materialized + pushed) for low-latency serving. *(In progress.)*
+
 ## License
 
 Code is under the [MIT License](LICENSE). Datasets keep their own licenses, noted in each notebook.
